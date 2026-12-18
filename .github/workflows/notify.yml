@@ -6,6 +6,8 @@
 
 name: Notify release channels
 on: repository_dispatch
+permissions:
+  contents: read
 jobs:
   tweet:
     name: Tweet release

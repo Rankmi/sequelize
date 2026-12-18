@@ -4,7 +4,6 @@ const glob = require('fast-glob');
 const { promisify } = require('util');
 const { build } = require('esbuild');
 const fs = require('fs');
-const copyFiles = promisify(require('copyfiles'));
 const path = require('path');
 const exec = promisify(require('child_process').exec);
 
@@ -45,11 +44,12 @@ async function main() {
 
   // copy .d.ts files prior to generating them from the .ts files
   // so the .ts files in lib/ will take priority..
-  await copyFiles(
-    // The last path in the list is the output directory
-    [...declarationFiles, outdir],
-    { up: 1 },
-  );
+  await Promise.all(declarationFiles.map(async file => {
+    // drop the leading "types/" segment, like copyfiles' { up: 1 } did
+    const destination = path.join(outdir, path.relative('types', file));
+    await fs.promises.mkdir(path.dirname(destination), { recursive: true });
+    await fs.promises.copyFile(file, destination);
+  }));
 
   await Promise.all([
     build({
