@@ -260,6 +260,10 @@
     "**/@commitlint/is-ignored/semver": "^7.7.3",
     "@types/readable-stream": "4.0.9",
     "tar": "^8.0.2",
-    "eslint": "8.8.0"
+    "eslint": "8.8.0",
+    "**/snowflake-sdk/toml": "^5.0.1",
+    "katex": "^0.18.2",
+    "**/mocha/minimatch": "^11.0.8",
+    "**/test-exclude/minimatch": "^11.0.8"
   }
 }
